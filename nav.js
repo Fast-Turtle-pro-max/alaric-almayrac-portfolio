@@ -22,4 +22,6 @@ document.addEventListener("DOMContentLoaded",function(){
     },{threshold:0.4,rootMargin:"0px 0px -8% 0px"});
     document.querySelectorAll(".timeline .item,.lv .row").forEach(function(el){io.observe(el)});
   }
+  /* Ombre sous le menu quand la page défile */
+  if(h){var sc=function(){h.classList.toggle("scrolled",window.scrollY>4)};sc();addEventListener("scroll",sc,{passive:true});}
 });

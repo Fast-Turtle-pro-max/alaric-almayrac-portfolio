@@ -18,9 +18,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost","Avenir",sans-serif;font-weight:300;font-size:1.1rem;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost","Avenir",sans-serif;font-weight:400;font-size:1.1rem;line-height:1.75}
 h1,h2,h3{font-family:"Work Sans",sans-serif;font-weight:700;line-height:1.15;margin:0 0 .6em}
-h1{font-size:clamp(2.4rem,5vw,4rem)}
+h1{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.02em}
 h2{font-size:clamp(1.5rem,3vw,2rem)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -32,7 +32,9 @@ a{color:inherit}
 .site-nav{display:flex;flex:1;gap:.5rem;align-items:stretch}
 .site-nav a{flex:1;text-align:center;text-decoration:none;color:#fff;font-family:"Barlow",sans-serif;font-weight:400;letter-spacing:.04em;padding:1.35rem .6rem;border-top:1px solid rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.8);transition:background .2s}
 .site-nav a:hover{background:rgba(255,255,255,.12)}
-.site-nav a[aria-current="page"]{background:var(--bg);color:var(--accent);border-color:var(--bg)}
+.site-nav a{position:relative}
+.site-nav a[aria-current="page"]{background:transparent;color:#fff;border-top-color:transparent;border-bottom-color:transparent}
+.site-nav a[aria-current="page"]::after{content:"";position:absolute;left:12%;right:12%;bottom:-1px;height:3px;background:#fff;border-radius:3px}
 
 main{max-width:1100px;margin:0 auto;padding:3.5rem 1.5rem 5rem}
 .center{text-align:center}
@@ -40,13 +42,13 @@ main{max-width:1100px;margin:0 auto;padding:3.5rem 1.5rem 5rem}
 
 /* Accueil */
 .hero{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:4rem;align-items:center}
-.profile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;text-align:center;align-self:start}
+.profile{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;text-align:center;align-self:start}
 .profile img,.profile .ph{width:100%;aspect-ratio:1;border-radius:50%;border:4px solid var(--blue);object-fit:cover;background:var(--panel2)}
 .profile h2{font-size:1.9rem;margin:1.2rem 0 .4rem;color:var(--heading)}
 .profile p{font-family:"Work Sans";font-style:italic;font-weight:600;font-size:1.25rem;color:var(--heading);margin:0}
 .intro{text-align:left}
 .intro .kicker{color:var(--accent);letter-spacing:.03em;margin:0 0 .4rem;font-size:1rem}
-.intro h1{font-size:clamp(2.4rem,5.5vw,3.6rem);margin:0}
+.intro h1{font-size:clamp(2.6rem,5.5vw,4rem);font-weight:800;letter-spacing:-.025em;margin:0}
 .intro h1::after{margin-bottom:1.2rem}
 .intro p.desc{max-width:32rem;margin:0 0 1.8rem}
 .pills{display:flex;gap:.7rem;flex-wrap:wrap}
@@ -155,7 +157,7 @@ main h1::after,.sports-wrap h1::after{content:"";display:block;width:56px;height
 @media (max-width:860px){.figs{grid-template-columns:1fr 1fr}.cards2{grid-template-columns:1fr}}
 
 .menu-toggle{display:none;margin-left:.6rem;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;place-items:center;cursor:pointer}
-.menu-toggle svg{width:20px;height:20px}
+.menu-toggle{position:relative}
 .dest{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
 .dest article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .dest img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#d3d3d3}
@@ -252,3 +254,80 @@ main.flight-main{max-width:none;padding:0}
 .fx .dots i.f{background:var(--line)}
 .fx .row.in .dots i{transform:scale(1.1)}
 .fx .row.in .dots i.f{background:var(--accent)}
+
+/* ===== Visuel : fond à points, cadre décalé, menu, survols, pied de page ===== */
+body.deco{position:relative}
+body.deco::before{content:"";position:absolute;right:0;top:90px;width:520px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(35,70,176,.14),transparent 68%);pointer-events:none;z-index:0}
+body.deco::after{content:"";position:absolute;left:0;top:430px;width:380px;height:420px;border-radius:50%;background-image:radial-gradient(rgba(35,70,176,.3) 1.6px,transparent 1.8px);background-size:18px 18px;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 72%);mask-image:radial-gradient(circle,#000 30%,transparent 72%);pointer-events:none;z-index:0}
+:root[data-theme="dark"] body.deco::before{background:radial-gradient(circle,rgba(143,168,255,.13),transparent 68%)}
+:root[data-theme="dark"] body.deco::after{background-image:radial-gradient(rgba(143,168,255,.32) 1.6px,transparent 1.8px)}
+body.deco main,body.deco footer{position:relative;z-index:1}
+.profile-frame{position:relative;align-self:start;margin:0 12px 12px 0}
+.profile-frame::before{content:"";position:absolute;inset:0;border:2px solid var(--red);border-radius:18px;transform:translate(12px,12px);z-index:0}
+.site-header{transition:box-shadow .3s}
+.site-header.scrolled{box-shadow:0 6px 14px rgba(0,0,0,.28)}
+.menu-toggle i{position:absolute;left:11px;right:11px;top:19px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .2s}
+.menu-toggle i:nth-child(1){transform:translateY(-6px)}
+.menu-toggle i:nth-child(3){transform:translateY(6px)}
+.site-header.open .menu-toggle i:nth-child(1){transform:rotate(45deg)}
+.site-header.open .menu-toggle i:nth-child(2){opacity:0}
+.site-header.open .menu-toggle i:nth-child(3){transform:rotate(-45deg)}
+@media (max-width:1100px){
+  .site-nav a[aria-current="page"]{background:rgba(255,255,255,.16)}
+  .site-nav a[aria-current="page"]::after{display:none}
+}
+.label{display:inline-block;font:600 .72rem "Work Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.15rem .7rem;margin-bottom:.8rem}
+.split .photo{position:relative;overflow:hidden;background:#222}
+.split .photo img{transition:transform .5s}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.2rem .9rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));font:700 1.15rem "Work Sans",sans-serif;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+@media (hover:none){.cap{opacity:1;transform:none}}
+.contacts{gap:1rem}
+.contacts a{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.6rem 1.2rem .6rem .7rem;text-decoration:none;overflow-wrap:anywhere;transition:transform .2s,border-color .2s}
+.contacts .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-heading);flex:none}
+.contacts .ic svg{width:18px;height:18px;display:block;margin:0}
+:root[data-theme="dark"] main img{filter:brightness(.82) contrast(1.03)}
+:root[data-theme="dark"] .cv-list img{filter:none}
+@media (hover:hover){
+  .profile-frame{transition:transform .25s}
+  .profile-frame:hover{transform:translateY(-4px)}
+  .cards2 article,.figs div,.timeline .item,.dest article,.lv .row{transition:transform .25s,box-shadow .25s}
+  .cards2 article:hover,.figs div:hover,.timeline .item:hover,.dest article:hover,.lv .row:hover{transform:translateY(-5px);box-shadow:0 10px 22px rgba(30,50,110,.18)}
+  :root[data-theme="dark"] .cards2 article:hover,:root[data-theme="dark"] .figs div:hover,:root[data-theme="dark"] .timeline .item:hover,:root[data-theme="dark"] .dest article:hover,:root[data-theme="dark"] .lv .row:hover{box-shadow:0 10px 22px rgba(0,0,0,.45)}
+  .btn,.pill{transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-3px)}
+  .course figure{overflow:hidden;border-radius:14px}
+  .course img,.dest img{transition:transform .5s}
+  .course figure:hover img,.dest article:hover img{transform:scale(1.05)}
+  .split .photo:hover img{transform:scale(1.06)}
+  .split .photo:hover .cap{opacity:1;transform:none}
+  .contacts a:hover{transform:translateY(-3px);border-color:var(--accent)}
+}
+@media (max-width:860px){.profile-frame{margin-right:14px}}
+
+/* Mobility : carte de départ (Toulouse), même emplacement que la carte d'arrivée */
+.departure{position:absolute;right:4%;top:50%;transform:translateY(calc(-50% + 18px));width:min(400px,38%);max-height:calc(100% - 2rem);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem 1.7rem;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+.departure h2{margin:0 0 .2em}
+.departure h2::after{content:"";display:block;width:34px;height:3px;background:var(--red);margin:10px 0 1rem}
+.departure p{margin:0 0 .9rem;line-height:1.65}
+.departure .chips{margin-top:1rem}
+.departure .dep-hint{display:inline-block;margin:1.1rem 0 0;border:1px solid var(--line);border-radius:999px;padding:.35rem 1rem;font-size:.95rem;color:var(--accent)}
+.flight-stage.departing .departure{opacity:1;pointer-events:auto;transform:translateY(-50%)}
+.flight:not(.anim) .departure{display:none}
+@media (max-width:760px){
+  .departure{left:.7rem;right:.7rem;top:auto;bottom:.7rem;width:auto;max-height:52%;transform:translateY(18px);padding:1.1rem 1.2rem}
+  .flight-stage.departing .departure{transform:none}
+  .skip{top:.7rem;bottom:auto;right:.7rem}
+}
+
+/* Career : langages de programmation avec logos */
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.lang-card{width:160px;display:flex;flex-direction:column;align-items:center;gap:.7rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem .6rem 1rem;text-align:center}
+.lang-card b{font-family:"Work Sans",sans-serif;font-size:1rem}
+.logo{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.logo img{display:block;width:38px;height:38px}
+:root[data-theme="dark"] .logo img{filter:none}
+@media (hover:hover){
+  .lang-card{transition:transform .25s,box-shadow .25s}
+  .lang-card:hover{transform:translateY(-5px);box-shadow:0 10px 22px rgba(30,50,110,.18)}
+  :root[data-theme="dark"] .lang-card:hover{box-shadow:0 10px 22px rgba(0,0,0,.45)}
+}

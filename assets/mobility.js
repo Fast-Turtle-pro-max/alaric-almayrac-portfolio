@@ -54,8 +54,8 @@
     var c0=[lerp(D.frCenter[0],mid[0],wMid),lerp(D.frCenter[1],mid[1],wMid)];
     var cx=lerp(c0[0],pos.x,wC),cy=lerp(c0[1],pos.y,wC);
     var s=Math.exp(lerp(lerp(Math.log(sStart),Math.log(sMid),wMid),Math.log(sEnd),wEnd));
-    var endA=narrow?[0.5,0.26]:[0.30,0.5];
-    var ax=lerp(0.5,endA[0],wEnd),ay=lerp(0.5,endA[1],wEnd);
+    var startA=narrow?[0.5,0.30]:[0.30,0.5],endA=narrow?[0.5,0.26]:[0.30,0.5];
+    var ax=lerp(lerp(startA[0],0.5,wMid),endA[0],wEnd),ay=lerp(lerp(startA[1],0.5,wMid),endA[1],wEnd);
     cam.setAttribute("transform","translate("+(ax*W-s*cx)+" "+(ay*H-s*cy)+") scale("+s+")");
     var inv=1/s;
     gA.setAttribute("transform","translate("+A[0]+" "+A[1]+") scale("+inv+")");
@@ -67,6 +67,7 @@
     trail.setAttribute("stroke-dashoffset",len*(1-t));
     trail.style.opacity=t>0.002?1:0;
     stage.classList.toggle("started",p>0.02);
+    stage.classList.toggle("departing",p<0.05);
     stage.classList.toggle("landed",p>0.93);
   }
   function progress(){
