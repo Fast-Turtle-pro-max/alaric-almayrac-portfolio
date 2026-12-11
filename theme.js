@@ -1,5 +1,12 @@
 (function(){
   var r=document.documentElement,k="theme",s=null,fr=r.lang==="fr";
+  /* Langue mémorisée : un visiteur qui a choisi le français retrouve le français */
+  try{
+    if(r.lang==="en"&&localStorage.getItem("lang")==="fr"&&document.querySelector('link[rel="alternate"][hreflang="fr"]')){
+      var base=location.pathname.replace(/[^\/]*$/,""),file=location.pathname.slice(base.length)||"index.html";
+      location.replace(base+"fr/"+file+location.search+location.hash);
+    }
+  }catch(e){}
   try{s=localStorage.getItem(k)}catch(e){}
   if(!s)s=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
   r.setAttribute("data-theme",s);

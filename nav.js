@@ -24,4 +24,58 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   /* Ombre sous le menu quand la page défile */
   if(h){var sc=function(){h.classList.toggle("scrolled",window.scrollY>4)};sc();addEventListener("scroll",sc,{passive:true});}
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Mémoriser le choix de langue (clic sur EN / FR) */
+  document.querySelectorAll(".lang a").forEach(function(a){
+    var set=function(){try{localStorage.setItem("lang",a.getAttribute("hreflang"))}catch(e){}};
+    a.addEventListener("click",set);a.addEventListener("auxclick",set);
+  });
+  /* Barre de progression + bouton « retour en haut » */
+  var bar=document.createElement("div");bar.className="progress";bar.setAttribute("aria-hidden","true");document.body.appendChild(bar);
+  var up=null;
+  if(!document.getElementById("flight")){
+    up=document.createElement("button");up.type="button";up.className="to-top";
+    up.setAttribute("aria-label",fr?"Retour en haut":"Back to top");
+    up.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(up);
+    up.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
+  }
+  var tick=false;
+  function prog(){
+    tick=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight,y=window.scrollY;
+    bar.style.transform="scaleX("+(max>0?Math.min(1,y/max):0)+")";
+    if(up)up.classList.toggle("show",y>600&&max>window.innerHeight*1.2);
+  }
+  prog();
+  addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});
+  addEventListener("resize",prog);
+  /* Compteurs animés des chiffres clés */
+  var figs=document.querySelectorAll(".figs b");
+  if(figs.length&&!reduce&&"IntersectionObserver" in window){
+    var co=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        co.unobserve(e.target);
+        var b=e.target,to=+b.dataset.to,span=b.querySelector(".n"),t0=null,delay=(+b.dataset.i)*140;
+        function step(ts){
+          if(t0===null)t0=ts;
+          var p=Math.min(1,Math.max(0,(ts-t0-delay)/1100)),ease=1-Math.pow(1-p,3);
+          span.textContent=Math.round(to*ease);
+          if(p<1)requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    },{threshold:0.6});
+    figs.forEach(function(b,i){
+      var m=b.textContent.trim().match(/^(\d+)(.*)$/);
+      if(!m)return;
+      b.setAttribute("aria-label",b.textContent.trim());
+      b.dataset.to=m[1];b.dataset.i=i;
+      b.textContent="";
+      var sp=document.createElement("span");sp.className="n";sp.setAttribute("aria-hidden","true");sp.textContent="0";
+      b.appendChild(sp);b.appendChild(document.createTextNode(m[2]));
+      co.observe(b);
+    });
+  }
 });
